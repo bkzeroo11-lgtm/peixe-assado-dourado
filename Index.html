@@ -3,68 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Peixe Assado do Zé - TROCAR NOME</title>
+<title>Peixe Assado do Zé</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff8f0;color:#222}
-header{background:url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=1000') center/cover;height:420px;display:flex;align-items:flex-end}
+body{background:#fff8f0;color:#222;padding-bottom:120px}
+header{background:url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=1000') center/cover;height:380px;display:flex;align-items:flex-end}
 .header-box{background:rgba(0,0,0,.65);color:#fff;padding:20px;width:100%}
-.header-box h1{font-size:32px}
-.header-box p{margin:8px 0}
-.btn{display:block;background:#25D366;color:#fff;text-align:center;padding:16px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px;margin:15px}
 section{padding:20px}
 h2{margin-bottom:12px;color:#b45309}
 .card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;gap:12px;align-items:center}
-.card img{width:90px;height:90px;object-fit:cover;border-radius:10px}
-.card h3{font-size:17px}
+.card img{width:80px;height:80px;object-fit:cover;border-radius:10px}
+.card h3{font-size:16px}
 .card p{font-size:13px;color:#666}
-.preco{font-weight:bold;color:#15803d;font-size:18px;margin-left:auto}
-.info{background:#fef3c7;padding:20px;border-radius:12px}
-footer{background:#111;color:#fff;padding:20px;text-align:center;font-size:13px}
+.preco{font-weight:bold;color:#15803d}
+.qtd{display:flex;gap:8px;align-items:center;margin-left:auto}
+.qtd button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#f3f4f6;font-size:18px}
+.barra{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:15px;text-align:center}
+.barra button{background:#25D366;color:#fff;border:0;padding:14px 20px;border-radius:12px;font-weight:bold;font-size:17px;width:100%;margin-top:8px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:10px}
 </style>
 </head>
 <body>
 
-<header>
-<div class="header-box">
-<h1>🐟 Peixe Assado do Zé - TROCAR NOME</h1>
-<p>⭐ 4.9 - O melhor peixe assado do bairro - TROCAR BAIRRO</p>
-<p>🔥 Na brasa, fresquinho, entrega rápida</p>
-</div>
-</header>
-
-<a class="btn" href="https://wa.me/5511999998888?text=Oi!%20Quero%20pedir%20um%20peixe%20assado">🟢 PEDIR NO WHATSAPP</a>
+<header><div class="header-box"><h1>🐟 Peixe Assado do Zé</h1><p>🔥 Na brasa, fresquinho - Escolha e peça no WhatsApp</p></div></header>
 
 <section>
-<h2>🔥 Cardápio Completo</h2>
+<h2>🔥 Escolha seu pedido</h2>
+<p style="font-size:13px;color:#666;margin-bottom:12px">Toque em + para adicionar. No final clique em PEDIR.</p>
 
-<div class="card"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300"><div><h3>Tilápia Assada Inteira</h3><p>Acompanha arroz, pirão e salada</p></div><div class="preco">R$ 89</div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1535140728325-a4d3707eee61?w=300"><div><h3>Porção de Lambari</h3><p>Crocante, com limão</p></div><div class="preco">R$ 45</div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=300"><div><h3>Pintado Assado</h3><p>Para 2 pessoas</p></div><div class="preco">R$ 120</div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300"><div><h3>Peixe 4 - TROCAR</h3><p>Descrição</p></div><div class="preco">R$ 0</div></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300"><div><h3>Peixe 5 - TROCAR</h3><p>Descrição</p></div><div class="preco">R$ 0</div></div>
-<!-- COPIA E COLA MAIS CARDS AQUI ATÉ 15 -->
+<div id="lista"></div>
 
-<p style="font-size:13px;color:#666;margin-top:10px">* Os 15 pratos completos você cola igual ao modelo acima, só trocando nome, descrição e preço.</p>
+<input id="nome" placeholder="Seu nome: Ex: Maria">
+<input id="endereco" placeholder="Endereço para entrega: Rua, número, bairro">
 </section>
 
-<section>
-<h2>📍 Onde estamos</h2>
-<div class="info">
-<p><b>Endereço:</b> Rua TROCAR, 123 - Bairro TROCAR</p>
-<p><b>Horário:</b> Ter a Dom, 11h às 22h - TROCAR</p>
-<p><b>Entrega:</b> Todo o bairro em até 40 min - TROCAR</p>
-<p><b>Pagamento:</b> Pix, Cartão e Dinheiro</p>
+<div class="barra">
+<div id="resumo">Nenhum item selecionado</div>
+<button onclick="pedir()">🟢 PEDIR NO WHATSAPP - 11979716604</button>
 </div>
-<a class="btn" style="background:#111" href="https://instagram.com/TROCAR">📸 VER NO INSTAGRAM</a>
-<a class="btn" style="background:#2563eb" href="https://maps.google.com/?q=TROCAR+ENDERECO">📍 COMO CHEGAR NO MAPS</a>
-</section>
 
-<footer>
-<p>Peixe Assado do Zé - TROCAR NOME<br>
-CNPJ: TROCAR - TROCAR ENDEREÇO<br>
-Site feito para pedir direto no WhatsApp, sem taxa de iFood</p>
-</footer>
-
+<script>
+const pratos = [
+{nome:"Tilápia Assada Inteira", desc:"Arroz, pirão e salada", preco:89, img:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300"},
+{nome:"Porção de Lambari", desc:"Crocante, com limão", preco:45, img:"https://images.unsplash.com/photo-1535140728325-a4d3707eee61?w=300"},
+{nome:"Pintado Assado", desc:"Para 2 pessoas", preco:120, img:"https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=300"},
+{nome:"Tilápia Grelhada", desc:"Mais leve, com legumes", preco:75, img:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300"},
+{nome:"Porção de Tilápia", desc:"Filé empanado", preco:55, img:"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=300"},
+];
+let carrinho = {};
+function render(){
+  document.getElementById('lista').innerHTML = pratos.map((p,i)=>`
+  <div class="card">
+    <img src="${p.img}">
+    <div><h3>${p.nome}</h3><p>${p.desc}</p><div class="preco">R$ ${p.preco}</div></div>
+    <div class="qtd">
+      <button onclick="mudar(${i},-1)">-</button>
+      <b>${carrinho[i]||0}</b>
+      <button onclick="mudar(${i},1)">+</button>
+    </div>
+  </div>`).join('');
+  let total=0, qtd=0;
+  for(let i in carrinho){ total+=carrinho[i]*pratos[i].preco; qtd+=carrinho[i]; }
+  document.getElementById('resumo').innerText = qtd==0 ? "Nenhum item selecionado" : `${qtd} item(s) - Total: R$ ${total}`;
+}
+function mudar(i,d){ carrinho[i]=(carrinho[i]||0)+d; if(carrinho[i]<=0) delete carrinho[i]; render(); }
+function pedir(){
+  let nome=document.getElementById('nome').value || "Cliente";
+  let end=document.getElementById('endereco').value || "Não informou";
+  let total=0; let msg=`Oi! Quero pedir no Peixe Assado do Zé:%0A%0A`;
+  for(let i in carrinho){ let p=pratos[i]; let sub=p.preco*carrinho[i]; total+=sub; msg+=`${carrinho[i]}x ${p.nome} - R$ ${sub}%0A`; }
+  if(total==0){ alert("Escolha pelo menos 1 prato!"); return; }
+  msg+=`%0ATotal: R$ ${total}%0A%0ANome: ${nome}%0AEndereço: ${end}`;
+  // SEU NÚMERO AQUI
+  window.open(`https://wa.me/5511979716604?text=${msg}`, '_blank');
+}
+render();
+</script>
 </body>
 </html>
